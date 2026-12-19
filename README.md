@@ -1,293 +1,90 @@
-<div align="center">
+<p align="center">
+<a href="https://teamvanilla.dev/nitools/app/"><img src="banner.png" alt="NiSuite: static analysis of any file, in your browser" width="100%"></a>
+</p>
 
-<img src="nisuite-logo.png" alt="NiTools Suite" width="440">
+<p align="center">
+<a href="https://teamvanilla.dev/nitools/app/"><img src="https://img.shields.io/badge/Open_NiTools-12382B?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzNERTM5QSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNOC42IDUuNEwyIDEybDYuNiA2LjYgMS45LTEuOUw1LjggMTJsNC43LTQuN3pNMTUuNCA1LjRMMjIgMTJsLTYuNiA2LjYtMS45LTEuOSA0LjctNC43LTQuNy00Ljd6Ii8%2BPC9zdmc%2B" alt="Open NiTools"></a>
+<a href="https://teamvanilla.dev/nitools/guide/"><img src="https://img.shields.io/badge/Guide-12382B?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzNERTM5QSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNNiAxLjhoOC4yTDIwIDcuNnYxMy4xYTEuNSAxLjUgMCAwIDEtMS41IDEuNUg2YTEuNSAxLjUgMCAwIDEtMS41LTEuNVYzLjNBMS41IDEuNSAwIDAgMSA2IDEuOHpNMTMuMiAzLjZ2NWg1ek03LjggMTEuNXYxLjhoOC44di0xLjh6bTAgNHYxLjhoOC44di0xLjh6Ii8%2BPC9zdmc%2B" alt="Guide"></a>
+<a href="https://teamvanilla.dev/nitools/about/"><img src="https://img.shields.io/badge/What_it_records-12382B?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzNERTM5QSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNMTIgMS44bDguNSAzLjJ2Ni42YzAgNS4yLTMuNSA4LjktOC41IDEwLjctNS0xLjgtOC41LTUuNS04LjUtMTAuN1Y1ek0xMC45IDE2bDYtNi0xLjctMS43LTQuMyA0LjMtMi4xLTIuMUw3LjEgMTIuMnoiLz48L3N2Zz4%3D" alt="What it records"></a>
+<a href="https://discord.gg/SjUA2rJz4c"><img src="https://img.shields.io/badge/Discord-12382B?style=for-the-badge&amp;logo=discord&amp;logoColor=3DE39A" alt="Discord"></a>
+</p>
 
-[![Version](https://img.shields.io/badge/version-V2-8A2BE2?style=for-the-badge)](#)
-[![Platform](https://img.shields.io/badge/platform-browser--based-8A2BE2?style=for-the-badge)](#what-is-nitools-suite)
-[![Architecture](https://img.shields.io/badge/architecture-plugin--based-00599C?style=for-the-badge)](#plugin-architecture)
-[![TeamVanilla](https://img.shields.io/badge/by-TeamVanilla-8A2BE2?style=for-the-badge)](https://www.teamvanilla.org/)
+# NiSuite
 
-<br/>
+NiSuite is the home of **NiTools**, TeamVanilla's static analyser for binaries. Drop a file on the page and it shows how the file was built, what it imports, whether it is signed or packed, and where the interesting code is.
 
-[![PE Parsing](https://img.shields.io/badge/PE-parsing%20%2B%20intelligence-brightgreen?style=flat-square)](#pe-structure)
-[![RTTI](https://img.shields.io/badge/RTTI-v2%20%2F%20CLI%20recovery-blueviolet?style=flat-square)](#reconstruction)
-[![VTables](https://img.shields.io/badge/vtables-recovery%20engine-brightgreen?style=flat-square)](#reconstruction)
-[![Disasm](https://img.shields.io/badge/disasm-Capstone%20x86%2Fx64%2FARM%2FMIPS-orange?style=flat-square)](#code-analysis)
-[![Security](https://img.shields.io/badge/security-MITRE%20ATT%26CK%20mapped-red?style=flat-square)](#security)
-[![Export](https://img.shields.io/badge/export-JSON%20%7C%20YAML%20%7C%20SDB-3776AB?style=flat-square)](#export--utilities)
-[![Ecosystem](https://img.shields.io/badge/ecosystem-Ghidra%20%7C%20IDA%20%7C%20Binja-00599C?style=flat-square)](#how-nitools-fits-into-the-ecosystem)
+It opens any file up to 1 GB, reads it inside your browser tab and never uploads it. There is nothing to install.
 
-</div>
+## What it looks like
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
+<table>
+<tr>
+<td width="50%"><img src="img/overview.png" alt="The overview: a score of 0 for Windows Notepad, the main facts about the file and its hashes"><br><b>Overview.</b> The score, the main facts and the hashes.</td>
+<td width="50%"><img src="img/disassembly.png" alt="The disassembly of one function, with its callers, the functions it calls and the list of every known function"><br><b>Disassembly.</b> One function at a time, with its callers and calls.</td>
+</tr>
+<tr>
+<td><img src="img/control-flow-graph.png" alt="A control flow graph: blocks of code joined by the branches between them"><br><b>Control flow graph.</b> A function as blocks, branches and loops.</td>
+<td><img src="img/hilbert-map.png" alt="A Hilbert map: the whole file as one square picture, coloured by what each part holds"><br><b>Hilbert map.</b> The whole file as one picture. Click a patch to open it in hex.</td>
+</tr>
+</table>
 
-## 📖 What is NiTools Suite?
+The file in these pictures is Windows Notepad: 352 KB, analysed in under a fifth of a second. NiTools found 458 functions, 47,004 instructions and 315 imports in it, and scored it 0 out of 100.
 
-**NiTools Suite** is a browser-based reverse engineering and binary analysis platform designed to recover meaningful information from compiled software.
+## What it reads
 
-Most analysis tools stop at presenting instructions, symbols, and control flow. **NiTools focuses on discovering the higher-level architecture hidden within a binary** — and surfacing it as structured, actionable knowledge.
+| File | What you get |
+| --- | --- |
+| Windows programs and libraries | Every header field with its offset, sections, imports, exports, resources, the Authenticode signature checked against the file, the Rich header, debug data, TLS callbacks, relocations and unwind data. Disassembly, graphs, cross-references, and C++ classes from RTTI |
+| Linux and Android native code (ELF) | Sections, program headers, symbols, needed libraries and hardening, with x86 and x64 disassembly |
+| macOS and iOS (Mach-O) | Load commands, libraries, segments and hardening, with x86-64 disassembly |
+| Android packages | The manifest, permissions, components other apps can start, signing schemes, DEX files and native libraries |
+| ZIP archives | Every entry, each one saveable |
+| Anything else | Hashes, strings, indicators, embedded files and keys, crypto constants, entropy, a Hilbert map, byte pairs and a hex viewer |
 
-> **The philosophy:** reverse engineers should spend less time rebuilding context and more time generating insight.
+## The 58 views
 
-**V2** significantly expands the platform with a second reconstruction tier (Recovery eXtensions), an integrated Capstone WASM disassembly engine with x86/x64/ARM/MIPS support, an Analyst Query panel for contextual binary interrogation, and a broad set of new analysis modules across every section of the tool.
+A file gets the views that have something to show for it.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
+| Group | Views | What is in it |
+| --- | :---: | --- |
+| Summary | 2 | The score, its findings, the main facts and the hashes |
+| Structure | 19 | Headers, sections, imports, exports, resources, strings, indicators, components, embedded files, the signature, overlay, debug data, the Rich header, relocations and timestamps |
+| Code | 9 | Disassembly, the control flow graph, functions, the call graph, cross-references, thunks, stack frames, TLS callbacks and unwind data |
+| Reconstruction | 6 | C++ classes, their hierarchy and field layouts, stack strings, imports looked up at run time, and a demangler for Microsoft and GCC/Clang names |
+| Security | 11 | Capabilities and their MITRE ATT&CK techniques, anti-analysis, packing, system calls, crypto, network use, rule matches, a YARA rule for the file, anomalies and mitigations |
+| Visualisation | 3 | Entropy across the file, a Hilbert map and byte pairs |
+| Tools | 8 | Hex, search, struct templates, XOR, comparing two files, matching the functions of two builds, notes and exports |
 
-## 🧭 Module Groups
+## Taking the results with you
 
-NiTools V2 organizes its capabilities into nine module groups accessible from the sidebar.
+- **Reports:** one HTML page that prints cleanly, the same in Markdown, or everything as JSON.
+- **Other tools:** function names, class tables and your notes as an IDA script, a Ghidra script or an x64dbg database.
+- **Between builds:** match the functions of an old and a new build, see what moved or changed, and carry the names over.
 
----
+## The score
 
-### 🎯 Core Analysis
+Every file gets a score from 0 to 100 for how much of what NiTools can see points at packed, evasive or hostile code. Each finding is explained and links to the view it came from.
 
-Entry-point modules, available the moment a binary is loaded.
+The weights were set against 1,570 known-good programs and libraries from Windows and Program Files. NiTools scores 1,549 of them low, 21 in the middle band and none high.
 
-| Module | Description |
-|---|---|
-| Overview | Binary summary dashboard — stats, threat level, compiler, key findings |
-| File Information | SHA hashes, timestamps, size, entropy overview, VirusTotal pivot links |
-| Hex Viewer | Raw byte-level view of the loaded binary |
-| Analyst Notes | Persistent per-session markdown notes attached to the current binary |
+A score is not a verdict. Static analysis cannot tell what a program will do, only what it contains and how it was built.
 
----
+## What leaves your browser
 
-### 🏛️ Reconstruction ★
+None of the file. When an analysis finishes, NiTools records the file's name, size and SHA-256, a short summary and your IP address. That is how the free analyses are counted, and how signed-in users get a history they can delete from. [About NiTools](https://teamvanilla.dev/nitools/about/) lists exactly what is sent.
 
-The primary architecture recovery tier. Reconstructs the high-level structure compiled out of the binary.
+You get three free analyses without an account and five in total with a Discord sign-in. Premium accounts have no limit. NiTools asks Discord for your user name and avatar, never your email address.
 
-| Module | Description |
-|---|---|
-| Architecture Recovery | Full structural recovery — subsystems, class relationships, ownership patterns |
-| Class Hierarchy | Inheritance tree reconstruction from binary evidence |
-| VTable Analysis | Virtual dispatch table recovery and slot mapping |
-| Structure Recovery | Struct and class memory layout reconstruction |
-| Type Recovery | Compiler type information recovery |
-| Ctor/Dtor Recovery | Object lifecycle function identification |
-| Serialization Recovery | Detection and recovery of serialization patterns |
-| Cross-References | XRef resolution across the full binary |
-| RE Toolkit | Integrated reverse engineering utilities — header gen, SDK output, Frida hook gen, Ghidra export |
-| Game Model | Game engine subsystem and entity model recovery |
-| Provenance & Confidence | Per-finding confidence scoring and source attribution |
+## How it works
 
----
+The page starts a worker in your browser tab for each file you open, so a large file never freezes the page. Parsers for PE, ELF, Mach-O, Android XML and ZIP read the structure, detectors look at imports, strings, entropy and layout, and the score weighs what they found.
 
-### 🔬 Recovery eXtensions
+For x86 and x64 files the disassembler then loads into the same worker and reads the code once, which fills in the functions, graphs and cross-references. Signatures are checked with the browser's own WebCrypto.
 
-A second reconstruction tier added in V2, targeting finer-grained binary artifacts.
+## About this repository
 
-| Module | Description |
-|---|---|
-| Symbol Demangler | MSVC and GCC/Clang name demangling |
-| Name Propagator | Propagate recovered names across the binary |
-| Getter/Setter Map | Accessor pattern detection and mapping |
-| Thunk Resolver | Identify and resolve thunk trampolines |
-| Stack Strings | Recover strings assembled at runtime on the stack |
-| Switch Tables | Detect and recover jump table structures |
-| Lambda Detector | Identify compiler-generated lambda and closure objects |
-| Class Size Estimator | Infer class sizes from allocation and constructor evidence |
-| Function Heatmap | Cross-reference density and call frequency heatmap |
-| Middleware Hub | Detect embedded middleware, libraries, and SDKs |
-| COMDAT Folding | Identify folded identical functions (ICF) |
-| Function Fingerprints | Structural function signatures for matching across builds |
-| RTTI v2 / CLI | Extended RTTI reconstruction with CLI output |
-| Offset Verifier | Validate recovered struct offsets against binary evidence |
-| .pdata Unwind | Parse x64 exception unwind records |
-| Engine Dictionary | Known engine pattern and symbol reference library |
+NiTools is a hosted app, so its source is not in this repository. Questions, false positives and files it reads wrongly are welcome on [our Discord](https://discord.gg/SjUA2rJz4c).
 
----
+Built on [iced-x86](https://github.com/icedland/iced) (MIT licence), which decodes the x86 and x64 instructions. ATT&CK is a trademark of The MITRE Corporation.
 
-### ⚙️ Code Analysis
-
-Static analysis of code structure and behaviour.
-
-| Module | Description |
-|---|---|
-| Strings | String extraction with categorization and pattern tagging |
-| Import Table | Full import resolution with API categorization |
-| Export Table | Export enumeration and symbol mapping |
-| Disassembly | Capstone-powered disassembly engine — x86/x64/ARM/MIPS (WASM, Defcon 2026) |
-| Decompiler | Pseudo-C output for recovered functions |
-| Control Flow Graph | Interactive CFG visualization per function |
-| Function Map | Full function inventory with role classification |
-| Signatures | Byte-pattern signature matching across the binary |
-| Stack Frames | Stack layout recovery per function |
-| String X-Refs | Cross-reference strings back to owning code |
-| Script Console | In-browser scripting against the live analysis state |
-
----
-
-### 📦 PE Structure
-
-Deep inspection of the Portable Executable format.
-
-| Module | Description |
-|---|---|
-| Headers & Sections | Full PE header walk — DOS, COFF, optional, section table |
-| Rich Header | Compiler and toolchain fingerprint recovery |
-| Resources | Embedded resource enumeration and extraction |
-| Debug Directory | PDB paths, CodeView records, debug metadata |
-| Overlay Data | Data appended past the PE image boundary |
-| TLS Callbacks | Pre-`main` execution hook detection |
-| Relocations | Base-relocation record analysis |
-| Exception Handlers | SEH and x64 exception handler table recovery |
-
----
-
-### 🔎 Advanced RE
-
-Behavioural analysis and deeper reverse engineering modules.
-
-| Module | Description |
-|---|---|
-| Dynamic Imports | Runtime-resolved import discovery |
-| IAT Rebuild | Import Address Table reconstruction |
-| Protocol Analysis | Embedded protocol and data format detection |
-| Call Graph | Interactive full-binary call graph (Cytoscape/dagre) |
-| Loop Detection | Loop structure identification and classification |
-| Syscall Table | Direct syscall enumeration and mapping |
-| Anti-Analysis | Anti-debug, anti-sandbox, and evasion detection |
-| Patch Differ | Binary-level diff between two builds |
-| Entropy Analyzer | Per-section entropy histogram with Chart.js |
-
----
-
-### 🛡️ Security
-
-Threat assessment, detection engineering, and IOC production.
-
-| Module | Description |
-|---|---|
-| Security Hub | Consolidated threat findings, risk scoring, and capability summary |
-| YARA Generator | Auto-generate YARA rules from binary features |
-| IOC Extractor | Surface network indicators, registry keys, file paths, and hashes |
-| Unpacker Hints | Packer identification and unpacking guidance |
-
----
-
-### 📊 Visualization
-
-Binary structure rendered as visual maps.
-
-| Module | Description |
-|---|---|
-| Byte-Pair Digram | 256×256 byte transition heatmap |
-| Hilbert Entropy Map | Space-filling entropy visualization of the full binary |
-
----
-
-### 💾 Export & Utilities
-
-Analysis output and round-trip tooling.
-
-| Module | Description |
-|---|---|
-| Export Analysis | Export the current analysis state as JSON |
-| Multi-Format Export | Export to JSON, YAML, and SDB simultaneously |
-| Runtime Harness | Dynamic verification harness for recovered offsets and structures |
-| Build Diff | Compare analysis results across builds |
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
-
-## 🖥️ Analyst Query
-
-V2 includes an integrated **Analyst Query** panel that accepts natural-language questions about the currently loaded binary. The panel is context-aware — when a binary is loaded, the full static analysis result is embedded in the query context, allowing questions to be answered against real findings rather than general knowledge.
-
-The panel supports multi-turn conversation, one-click quick prompts, per-message copy, and chat export. When no binary is loaded, it operates as a general reverse engineering reference.
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
-
-## ⚙️ Technical Stack
-
-| Component | Library |
-|---|---|
-| CFG / Call Graph / Class Hierarchy | D3 v7.9 |
-| Entropy histogram, byte-pair digram | Chart.js 4.4 |
-| Overlay / section decompress | fflate 0.8 |
-| Syntax-highlighted disasm / decompiler | Prism 1.29 |
-| Analyst Notes markdown | Marked 12 + DOMPurify 3.2 |
-| Keyboard shortcuts | hotkeys-js 3.13 |
-| Drag-reorder plugin packs | Sortable 1.15 |
-| Call graph layout engine | Cytoscape 3.30 |
-| Utilities | lodash 4.17 |
-| Disassembly engine (x86/x64/ARM/MIPS) | Capstone.js 5.0.9 (WASM) |
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
-
-## ⚖️ How NiTools Fits Into The Ecosystem
-
-NiTools isn't a replacement for your disassembler — it's the layer that turns its output into architecture.
-
-| Tool | Their strength | Where NiTools complements |
-|---|---|---|
-| **Ghidra** | Interactive disassembly, decompilation, scripting | Automated architecture recovery, RTTI discovery, VTable analysis, class relationship reconstruction, subsystem discovery |
-| **IDA Pro** | Deep manual analysis, industry standard | Automated knowledge extraction, architecture reconstruction, rapid binary triage |
-| **Binary Ninja** | Intermediate-language workflows | Structural recovery, system identification, runtime architecture discovery, class hierarchy reconstruction |
-| **PE-bear** | PE inspection | Architecture recovery, RTTI discovery, subsystem analysis, binary intelligence |
-| **Detect It Easy (DIE)** | Packer ID, compiler detection, fingerprinting | Architecture recovery, security intelligence, class reconstruction, engine research |
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
-
-## 🧩 Plugin Architecture
-
-NiTools includes a modular plugin architecture allowing custom:
-
-- 🔧 Engine Signatures
-- 🏛️ RTTI Databases
-- 📦 Class Definitions
-- 🔤 String Intelligence
-- 🛡️ Security Heuristics
-- 🎯 Pattern Recognition Rules
-- 🧪 Research Workflows
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
-
-## 🎯 Designed For
-
-<div align="center">
-
-| | | |
-|:--:|:--:|:--:|
-| 🔍 Reverse Engineers | 🦠 Malware Analysts | 🛡️ Security Researchers |
-| 🎮 Game Modders | ⚙️ Engine Researchers | 🏺 Software Archaeologists |
-| 💻 Systems Developers | 🔬 Digital Forensics Analysts | |
-
-</div>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
-
-## 🌱 Philosophy
-
-**Recover Knowledge** — software contains architecture; the challenge is extracting it.
-
-**Explain Structure** — names, ownership, inheritance, and subsystem boundaries matter.
-
-**Accelerate Research** — researchers should spend less time rebuilding context and more time generating insight.
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
-
-## 🔭 Vision
-
-To build one of the most capable architecture recovery and binary intelligence platforms available.
-
-Not simply a disassembler. Not simply a PE parser. Not simply another static analysis engine.
-
-**A platform for recovering and understanding software architecture.**
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=rect&color=0:8A2BE2,100:00599C&height=3&section=header"/>
-
-<div align="center">
-
-## ☕ TeamVanilla
-
-<a href="https://www.teamvanilla.org/">
-<img src="https://img.shields.io/badge/TeamVanilla-Visit%20Website-8A2BE2?style=for-the-badge" alt="TeamVanilla"/>
-</a>
-
-Created and maintained by **TeamVanilla** — building tools for people who want to understand how software really works.
-
-*"Reverse the Binary. Reconstruct the Architecture."*
-
-</div>
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00599C,100:8A2BE2&height=100&section=footer"/>
+<p align="center">Made by <a href="https://github.com/TeamVanillaRND"><b>TeamVanilla</b></a><br><i>Reverse the Binary. Reconstruct the Architecture.</i></p>
